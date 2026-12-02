@@ -3,78 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Barber House | Նմուշ կայք</title>
+<title>Barber House — գրանցման բոտ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&family=Noto+Serif+Armenian:wght@700;800&display=swap">
 <style>
-:root{--bg:#fafaf7;--card:#fff;--text:#16161d;--muted:#5d5d6b;--accent:#b8862f;--line:#e6e3da;--hero:#16161d;--herotext:#fafaf7;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101015;--card:#1a1a22;--text:#f2f0ea;--muted:#a3a3b0;--accent:#d4a24a;--line:#2b2b36;--hero:#0a0a0e;--herotext:#f2f0ea}}
-:root[data-theme="dark"]{--bg:#101015;--card:#1a1a22;--text:#f2f0ea;--muted:#a3a3b0;--accent:#d4a24a;--line:#2b2b36;--hero:#0a0a0e;--herotext:#f2f0ea}
+:root{--ink:#14213d;--red:#c8372d;--paper:#f6f4f0;--card:#fff;--line:#dcd8d0;--steel:#5b6b82;--bubble-bot:#fff;--bubble-me:#d7e6f7;--chat:#e9edf2;--text:#1a2233;--ok:#2f8f5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#0d1626;--paper:#101826;--card:#182235;--line:#2b3850;--steel:#9fb0c6;--bubble-bot:#22304a;--bubble-me:#2f5b8f;--chat:#141d2e;--text:#e8edf5}}
+:root[data-theme="dark"]{--ink:#0d1626;--paper:#101826;--card:#182235;--line:#2b3850;--steel:#9fb0c6;--bubble-bot:#22304a;--bubble-me:#2f5b8f;--chat:#141d2e;--text:#e8edf5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Armenian",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
-.hero{background:var(--hero);color:var(--herotext);padding:72px 0 64px;text-align:center}
-.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:0 0 12px;letter-spacing:.02em}
-.hero p{margin:0 auto 28px;max-width:520px;opacity:.85}
-.btn{display:inline-block;background:var(--accent);color:#16161d;font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
-section{padding:48px 0}
-h2{margin:0 0 20px;font-size:1.5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;justify-content:space-between;gap:12px}
-.card b{display:block}.card span{color:var(--muted);font-size:.9rem}
-.price{color:var(--accent);font-weight:700;white-space:nowrap}
-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;max-width:520px}
-label{font-size:.9rem;color:var(--muted);display:grid;gap:6px}
-input,select{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
-#ok{display:none;color:var(--accent);font-weight:700}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:20px 0;text-align:center;color:var(--muted);font-size:.85rem}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 "Noto Sans Armenian",system-ui,sans-serif}
+.pole{height:10px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#2b5fa8 28px 42px)}
+main{max-width:1060px;margin:0 auto;padding:28px 18px 48px}
+h1{font:800 clamp(28px,5vw,44px)/1.15 "Noto Serif Armenian",Georgia,serif;margin:0 0 12px;color:var(--text)}
+.lead{max-width:60ch;color:var(--steel);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel h2{font:700 15px "Noto Sans Armenian",sans-serif;margin:0 0 10px;color:var(--steel)}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:640px;box-shadow:0 18px 40px -22px rgba(20,33,61,.45)}
+.top{background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:20px;flex:none}
+.top b{display:block;font-size:15px}.top small{opacity:.7;font-size:12px}
+.reset{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chat{flex:1;overflow-y:auto;background:var(--chat);padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:9px 12px;border-radius:14px;background:var(--bubble-bot);white-space:pre-line;animation:pop .2s ease-out}
+.m.me{align-self:flex-end;background:var(--bubble-me);border-bottom-right-radius:4px}
+.m.bot{align-self:flex-start;border-bottom-left-radius:4px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.kb{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;align-self:stretch}
+.kb.one{grid-template-columns:1fr}.kb.three{grid-template-columns:repeat(3,1fr)}
+.kb button,.act button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 8px;border-radius:10px;cursor:pointer;text-align:center}
+.kb button:hover:not(:disabled),.act button:hover{border-color:var(--ink);background:var(--bubble-me)}
+.kb button:disabled{opacity:.5;cursor:default}
+.kb button.sel{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.typing{align-self:flex-start;color:var(--steel);font-size:13px;padding:2px 8px}
+.bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.bar input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--text)}
+.bar input:disabled{opacity:.6}
+.bar button{border:0;background:var(--red);color:#fff;border-radius:12px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.bar button:disabled{opacity:.4;cursor:default}
+.inbox .chat{background:var(--chat)}
+.empty{margin:auto;text-align:center;color:var(--steel);max-width:30ch}
+.note{background:var(--bubble-bot);border-left:4px solid var(--red);border-radius:10px;padding:12px;animation:pop .25s ease-out}
+.note h3{margin:0 0 6px;font-size:15px}
+.note dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
+.note dt{color:var(--steel)}.note dd{margin:0;font-weight:600}
+.act{display:flex;gap:8px}.act button{flex:1}
+.act .yes{background:var(--ok);color:#fff;border-color:var(--ok)}
+.status{font-weight:700;font-size:14px}.status.y{color:var(--ok)}.status.n{color:var(--red)}
+footer{margin-top:26px;color:var(--steel);font-size:13px}
+.phone{border:7px solid var(--ink);border-radius:36px}
+.typing{display:flex;gap:4px;padding:11px 14px;background:var(--bubble-bot);border-radius:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--steel);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.m time{display:block;text-align:right;font-size:11px;color:var(--steel);margin-top:2px}
+.prog{height:3px;background:rgba(20,33,61,.25)}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:-14px 0 26px}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.m,.note,.typing i,.prog i{animation:none;transition:none}.m,.note{animation:none}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<h1>✂️ BARBER HOUSE</h1>
-<p>Դասական սափրվածք և մորուքի խնամք Երևանի սրտում։ Ամրագրիր ժամը մեկ րոպեում։</p>
-<a class="btn" href="#book">Ամրագրել ժամ</a>
-</div></header>
-
-<main class="wrap">
-<section id="services">
-<h2>Ծառայություններ</h2>
+<div class="pole" aria-hidden="true"></div>
+<main>
+<h1>Գրանցում առանց զանգերի ու նամակագրության</h1>
+<p class="lead">Սա Barber House վարսավիրանոցի օրինակելի բոտն է: Ձախ կողմում փորձեք գրանցվել որպես հաճախորդ, իսկ աջ կողմում կտեսնեք, թե ինչ է ստանում վարսավիրը և ինչպես է հաստատում գրանցումը:</p>
+<ul class="chips"><li>Գրանցում 24/7</li><li>Կրկնակի գրանցում չի լինում</li><li>Ավտոմատ հիշեցումներ</li></ul>
 <div class="grid">
-<div class="card"><div><b>Սափրվածք</b><span>30 րոպե</span></div><div class="price">4 000 ֏</div></div>
-<div class="card"><div><b>Մորուքի ձևավորում</b><span>20 րոպե</span></div><div class="price">3 000 ֏</div></div>
-<div class="card"><div><b>Սափրվածք + մորուք</b><span>50 րոպե</span></div><div class="price">6 500 ֏</div></div>
-<div class="card"><div><b>Երեխաների սափրվածք</b><span>25 րոպե</span></div><div class="price">3 000 ֏</div></div>
+<section class="panel" aria-label="Հաճախորդի հեռախոս">
+<h2>Հաճախորդի հեռախոսը</h2>
+<div class="phone">
+<div class="top"><div class="ava" aria-hidden="true" style="font:800 15px 'Noto Serif Armenian',Georgia,serif">BH</div><div><b>Barber House</b><small>բոտ · միշտ առցանց</small></div><button class="reset" id="reset">Նորից</button></div>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<form class="bar" id="form"><input id="inp" autocomplete="off" disabled placeholder="Ընտրեք կոճակներից"><button id="send" disabled>Ուղարկել</button></form>
 </div>
 </section>
-
-<section id="book">
-<h2>Ամրագրում</h2>
-<form id="f">
-<label>Անուն<input id="n" required placeholder="Ձեր անունը"></label>
-<label>Ծառայություն<select id="s"><option>Սափրվածք</option><option>Մորուքի ձևավորում</option><option>Սափրվածք + մորուք</option><option>Երեխաների սափրվածք</option></select></label>
-<label>Ժամ<select id="t"><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option><option>19:00</option></select></label>
-<button class="btn" type="submit">Ուղարկել</button>
-<div id="ok"></div>
-</form>
+<section class="panel inbox" aria-label="Վարսավիրի հեռախոս">
+<h2>Վարսավիրի հեռախոսը</h2>
+<div class="phone">
+<div class="top"><div class="ava" aria-hidden="true" style="background:#2b5fa8">🔔</div><div><b>Գրանցումների ծանուցումներ</b><small id="cnt">Հաստատված՝ 0 · Telegram</small></div></div>
+<div class="chat" id="inbox"><div class="empty" id="empty">Երբ հաճախորդը ավարտի գրանցումը, այստեղ անմիջապես կհայտնվի նոր հարցում:</div></div>
+</div>
 </section>
-
-<section>
-<h2>Կոնտակտ</h2>
-<div class="info"><div>📍 Երևան, Աբովյան 10</div><div>🕘 Ամեն օր 10:00–20:00</div><div>📞 +374 00 000 000</div></div>
-</section>
+</div>
+<footer>Սա ցուցադրական տարբերակ է: Իրական բոտը աշխատում է ձեր Telegram-ում կամ Instagram-ում, իսկ ժամերը, գները և վարպետները կարգավորվում են ձեր սրահի համար: · Site Studio</footer>
 </main>
-
-<footer>Սա նմուշ կայք է · Պատրաստված է Site Studio-ի կողմից</footer>
-
 <script>
-document.getElementById('f').addEventListener('submit',function(e){
-e.preventDefault();
-var n=document.getElementById('n').value,s=document.getElementById('s').value,t=document.getElementById('t').value;
-var ok=document.getElementById('ok');
-ok.style.display='block';
-ok.textContent='Շնորհակալություն, '+n+'։ Ձեր ժամը ('+s+', '+t+') ընդունված է։ Սա դեմո է։';
-});
+(function(){
+var chat=document.getElementById('chat'),inbox=document.getElementById('inbox'),inp=document.getElementById('inp'),send=document.getElementById('send'),form=document.getElementById('form');
+var SV=[['Սանրվածք',4000],['Մորուքի հարդարում',3000],['Սանրվածք + մորուք',6500],['Մանկական սանրվածք',3000]];
+var BR=['Արամ','Դավիթ','Ցանկացած վարպետ'];
+var TM=['10:00','11:00','12:00','13:30','15:00','16:30','18:00'];
+var WD=['Կիր','Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ'];
+var MO=['հունվարի','փետրվարի','մարտի','ապրիլի','մայիսի','հունիսի','հուլիսի','օգոստոսի','սեպտեմբերի','հոկտեմբերի','նոյեմբերի','դեկտեմբերի'];
+var S={},TK={},CN=0,wait=null,run=0;
+function pg(n){document.getElementById('pg').style.width=n+'%'}
+function bk(f){return{label:'← Հետ',back:f}}
+function nowT(){var d=new Date(Date.now()+36e5);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ֏'}
+function scroll(el){el.scrollTop=el.scrollHeight}
+function msg(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;var tm=document.createElement('time');tm.textContent=('0'+new Date().getHours()).slice(-2)+':'+('0'+new Date().getMinutes()).slice(-2);d.appendChild(tm);chat.appendChild(d);scroll(chat);return d}
+function bot(t,cb){var id=run,ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);scroll(chat);
+setTimeout(function(){if(id!==run)return;ty.remove();msg(t,'bot');if(cb)cb()},650)}
+function kb(opts,cls,fn){var w=document.createElement('div');w.className='kb '+(cls||'');opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o.label||o;b.onclick=function(){[].forEach.call(w.children,function(x){x.disabled=true});b.classList.add('sel');msg(o.label||o,'me');if(o.back){o.back();return}fn(o)};w.appendChild(b)});chat.appendChild(w);scroll(chat)}
+function ask(kind,ph){wait=kind;inp.disabled=false;send.disabled=false;inp.placeholder=ph;inp.focus()}
+function lock(){wait=null;inp.disabled=true;send.disabled=true;inp.value='';inp.placeholder='Ընտրեք կոճակներից'}
+function start(){S={};pg(0);bot('Բարև ձեզ 👋 Ես Barber House վարսավիրանոցի բոտն եմ: Ինչո՞վ կարող եմ օգնել:',function(){kb(['✂️ Գրանցվել','💈 Գներ','📍 Հասցե և ժամեր'],'one',function(o){
+if(o==='✂️ Գրանցվել')svc();else if(o==='💈 Գներ'){bot(SV.map(function(s){return s[0]+' — '+fmt(s[1])}).join('\n'),function(){kb(['✂️ Գրանցվել'],'one',svc)})}
+else bot('Երևան, Աբովյան 12\nԱմեն օր 10:00–20:00\nՀեռ.՝ 055 00 00 00',function(){kb(['✂️ Գրանցվել'],'one',svc)})})})}
+function svc(){pg(20);bot('Ընտրեք ծառայությունը:',function(){kb(SV.map(function(s){return{label:s[0]+' · '+fmt(s[1]),s:s}}),'one',function(o){S.s=o.s;brb()})})}
+function brb(){pg(40);bot('Ում մոտ եք ուզում գրանցվել:',function(){kb(BR.concat([bk(svc)]),'three',function(o){S.b=o;day()})})}
+function day(){pg(60);bot('Ո՞ր օրը:',function(){var d=new Date(),o=[];for(var i=0;i<6;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);o.push({label:(i==0?'Այսօր':i==1?'Վաղը':WD[x.getDay()])+' '+x.getDate()+'.'+('0'+(x.getMonth()+1)).slice(-2),date:x,i:i})}
+o.push(bk(brb));kb(o,'three',function(p){S.d=p.date;S.dl=p.date.getDate()+' '+MO[p.date.getMonth()]+' ('+WD[p.date.getDay()]+')';time(p.i)})})}
+function time(di){pg(80);var o=[];TM.forEach(function(t,k){if((di*3+k*5)%7!==2&&!(di===0&&t<=nowT())&&!TK[S.d.toDateString()+t])o.push(t)});bot(o.length?'Ազատ ժամերը՝ '+S.dl+':':'Այդ օրը ազատ ժամ չկա:',function(){o.push(bk(day));kb(o,'three',function(t){S.t=t;nm()})})}
+function nm(){pg(90);bot('Ինչպե՞ս դիմեմ ձեզ: Գրեք ձեր անունը:',function(){ask('name','Ձեր անունը')})}
+function onText(v){lock();msg(v,'me');
+if(wait==='name'){}
+}
+form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;var k=wait;lock();msg(v,'me');
+if(k==='name'){S.n=v;bot('Շնորհակալություն, '+v+': Գրեք ձեր հեռախոսահամարը, որ վարպետը կարողանա կապվել:',function(){ask('phone','օր.՝ 077 00 00 00')})}
+else if(k==='phone'){var dg=v.replace(/\D/g,'');if(dg.length<8){bot('Համարը թերի է թվում: Գրեք լրիվ՝ օրինակ 077 00 00 00:',function(){ask('phone','օր.՝ 077 00 00 00')});return}S.p=v;sum()}});
+function sum(){pg(100);bot('Ստուգեք, խնդրում եմ:\n\n✂️ '+S.s[0]+'\n👤 '+S.b+'\n📅 '+S.dl+', '+S.t+'\n💰 '+fmt(S.s[1])+'\n📞 '+S.p,function(){kb(['✅ Հաստատել','✏️ Սկսել նորից'],'',function(o){if(o==='✅ Հաստատել')done();else{run++;start()}})})}
+function done(){bot('Գրանցումը ուղարկվեց վարպետին: Հաստատվելուն պես այստեղ կստանաք հաղորդագրություն:');notify()}
+function notify(){var e=document.getElementById('empty');if(e)e.remove();var n=document.createElement('div');n.className='note';
+n.innerHTML='<h3>Նոր գրանցում</h3><dl><dt>Հաճախորդ</dt><dd></dd><dt>Հեռախոս</dt><dd></dd><dt>Ծառայություն</dt><dd></dd><dt>Վարպետ</dt><dd></dd><dt>Ժամ</dt><dd></dd><dt>Գումար</dt><dd></dd></dl><div class="act"><button class="yes" type="button">Հաստատել</button><button type="button">Մերժել</button></div>';
+var dd=n.querySelectorAll('dd');[S.n,S.p,S.s[0],S.b,S.dl+', '+S.t,fmt(S.s[1])].forEach(function(t,i){dd[i].textContent=t});
+var a=n.querySelector('.act'),id=run,key=S.d.toDateString()+S.t,w=S.dl+', '+S.t,cs=S.n,sv=S.s[0];
+function fin(ok){var s=document.createElement('div');s.className='status '+(ok?'y':'n');s.textContent=ok?'✅ Հաստատված է':'Մերժված է';a.replaceWith(s);if(ok&&id===run){TK[key]=1;CN++;document.getElementById('cnt').textContent='Հաստատված՝ '+CN+' · Telegram'}
+if(id!==run)return;if(ok)bot('✅ Ձեր գրանցումը հաստատված է:\n'+S.dl+', '+S.t+'\nԿսպասենք ձեզ Աբովյան 12 հասցեում:',function(){setTimeout(function(){if(id!==run)return;bot('⏰ Ավտոմատ հիշեցում\n'+sv+', '+w+'\nԵթե չեք կարողանում գալ, տեղեկացրեք մեզ:',function(){kb(['Կգամ 👍','Չեղարկել'],'',function(o){if(o==='Չեղարկել'){TK[key]=0;var d=document.createElement('div');d.className='note';d.style.borderLeftColor='#888';d.textContent='❌ '+cs+'-ը չեղարկեց գրանցումը՝ '+w;inbox.appendChild(d);scroll(inbox);bot('Գրանցումը չեղարկվեց, ժամը ազատվեց:')}else bot('Սպասում ենք ձեզ ✂️')})})},2500)});
+else bot('Ցավոք, այդ ժամը զբաղված է: Ընտրեք այլ ժամ:',function(){kb(['✂️ Գրանցվել նորից'],'one',function(){svc()})})}
+a.children[0].onclick=function(){fin(true)};a.children[1].onclick=function(){fin(false)};
+inbox.appendChild(n);scroll(inbox)}
+document.getElementById('reset').onclick=function(){run++;lock();TK={};CN=0;document.getElementById('cnt').textContent='Հաստատված՝ 0 · Telegram';chat.innerHTML='';inbox.innerHTML='<div class="empty" id="empty">Երբ հաճախորդը ավարտի գրանցումը, այստեղ անմիջապես կհայտնվի նոր հարցում:</div>';start()};
+start();
+})();
 </script>
 </body>
 </html>
